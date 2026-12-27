@@ -1,0 +1,4 @@
+# welcome message
+echo -e $(date -u +"%a %b %d %Y %T %Z (%s)")
+echo -e $(date +"%a %b %d %Y %r %Z (%:::z)")
+echo -e ${USERNAME}@${HOSTNAME}:${PWD}

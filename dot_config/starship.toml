@@ -1,0 +1,70 @@
+# Adds a blank line between prompts (matches your old leading newline)
+add_newline = true
+
+# Left prompt layout
+format = """
+$status\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status
+$character"""
+
+# Right prompt layout (24h clock with seconds)
+right_format = "$time"
+
+# Exit code line (only appears on non-zero exit)
+[status]
+disabled = false
+format = "[×](red) [$status](bold black)\n\n"
+
+# Directory: ␥【~/path】
+[directory]
+format = "[␥](cyan)[【](bold black)[$path](white)[】](bold black) "
+truncation_length = 4
+truncation_symbol = "..."
+truncate_to_repo = false
+
+# Git branch: ⎇branch
+[git_branch]
+symbol = "⎇"
+format = "[$symbol](green)[$branch](white) "
+
+# Detached HEAD fallback: ⍿abc1234
+[git_commit]
+commit_hash_length = 7
+format = "[⍿$hash](green) "
+
+# Rebase / Merge / Cherry-pick state: ►REBASING
+[git_state]
+format = "[►$state( $progress_current/$progress_total)](bold yellow) "
+
+# Git status indicators
+[git_status]
+format = "$ahead_behind$stashed$staged$deleted$modified$renamed$conflicted$untracked"
+ahead = "[↑](bold yellow)"
+behind = "[↓](bold yellow)"
+diverged = "[↑↓](bold yellow)"
+stashed = "[✶](bold cyan)"
+staged = "[+](bold green)"
+deleted = "[✗](bold red)"
+modified = "[±](bold blue)"
+renamed = "[→](bold magenta)"
+conflicted = "[↕](bold yellow)"
+untracked = "[◌](bold white)"
+
+# Prompt symbol + Vi-mode indicator
+[character]
+success_symbol = "[%](white)"
+error_symbol = "[%](white)"
+vimcmd_symbol = "[◂vi](bold green)"
+vimcmd_replace_one_symbol = "[◂R](bold magenta)"
+vimcmd_replace_symbol = "[◂R](bold magenta)"
+vimcmd_visual_symbol = "[◂V](bold yellow)"
+
+# Right prompt clock: HH:MM:SS
+[time]
+disabled = false
+time_format = "%T"
+format = "[$time](bold black)"
