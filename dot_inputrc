@@ -1,0 +1,21 @@
+# Preserve system-wide defaults (e.g., Ctrl+Arrow word movement)
+$include /etc/inputrc
+
+# Prefix-based history search with Up/Down arrows
+# (Type "git" then press Up to cycle only through commands starting with "git")
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
+# Tab completion improvements
+set completion-ignore-case on
+set completion-map-case on          # Treat hyphens and underscores as equivalent
+set show-all-if-ambiguous on        # Show matches on first Tab instead of requiring two
+set mark-symlinked-directories on   # Append a slash to symlinked directories
+set colored-stats on                # Colorize completion list using LS_COLORS
+set colored-completion-prefix on    # Highlight the common prefix in completions
+
+# Prevent pasted multi-line text from executing immediately
+set enable-bracketed-paste on
+
+# Silence the terminal bell
+set bell-style none
